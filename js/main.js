@@ -63,3 +63,79 @@ form.addEventListener('submit', async event => {
     button.disabled = false;
   }
 });
+
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+// Initialize scroll animations with Animate.css 4 class names.
+// Leave content visible without scroll animation when reduced motion is requested.
+if (typeof WOW !== 'undefined' && !reducedMotion.matches) {
+  const wow = new WOW({ animateClass: 'animate__animated' });
+  wow.init();
+}
+
+// Slide the first benefit circle right and back when its card is hovered.
+const benefitCircle = document.querySelector('.benefits__shape--one');
+const benefitCard = benefitCircle.closest('.benefits__item');
+
+benefitCard.addEventListener('pointerenter', () => {
+  if (reducedMotion.matches || benefitCircle.classList.contains('animate__animated')) {
+    return;
+  }
+
+  benefitCircle.classList.add('animate__animated', 'animate__slideOutRight');
+});
+
+benefitCircle.addEventListener('animationend', (event) => {
+  if (event.target !== benefitCircle) {
+    return;
+  }
+
+  if (event.animationName === 'slideOutRight') {
+    benefitCircle.classList.remove('animate__slideOutRight');
+    benefitCircle.classList.add('animate__slideInRight');
+  } else if (event.animationName === 'slideInRight') {
+    benefitCircle.classList.remove('animate__animated', 'animate__slideInRight');
+  }
+});
+
+benefitCircle.addEventListener('animationcancel', () => {
+  benefitCircle.classList.remove('animate__animated', 'animate__slideOutRight', 'animate__slideInRight');
+});
+
+// Swing the second benefit shape when its card is hovered.
+const benefitRectangle = document.querySelector('.benefits__shape--two');
+const rectangleCard = benefitRectangle.closest('.benefits__item');
+
+rectangleCard.addEventListener('pointerenter', () => {
+  if (!reducedMotion.matches) {
+    benefitRectangle.classList.add('animate__animated', 'animate__swing');
+  }
+});
+
+function resetRectangleAnimation(event) {
+  if (event.target === benefitRectangle) {
+    benefitRectangle.classList.remove('animate__animated', 'animate__swing');
+  }
+}
+
+benefitRectangle.addEventListener('animationend', resetRectangleAnimation);
+benefitRectangle.addEventListener('animationcancel', resetRectangleAnimation);
+
+// Play the hinge animation on the third benefit shape when its card is hovered.
+const benefitTriangle = document.querySelector('.benefits__shape--three');
+const triangleCard = benefitTriangle.closest('.benefits__item');
+
+triangleCard.addEventListener('pointerenter', () => {
+  if (!reducedMotion.matches) {
+    benefitTriangle.classList.add('animate__animated', 'animate__hinge');
+  }
+});
+
+function resetTriangleAnimation(event) {
+  if (event.target === benefitTriangle) {
+    benefitTriangle.classList.remove('animate__animated', 'animate__hinge');
+  }
+}
+
+benefitTriangle.addEventListener('animationend', resetTriangleAnimation);
+benefitTriangle.addEventListener('animationcancel', resetTriangleAnimation);
