@@ -73,16 +73,18 @@ if (typeof WOW !== 'undefined' && !reducedMotion.matches) {
   wow.init();
 }
 
-// Slide the first benefit circle right and back when its card is hovered.
+// Slide the first benefit circle right on desktop and down on mobile, then return it.
 const benefitCircle = document.querySelector('.benefits__shape--one');
 const benefitCard = benefitCircle.closest('.benefits__item');
+const mobileLayout = window.matchMedia('(max-width: 600px)');
 
 benefitCard.addEventListener('pointerenter', () => {
   if (reducedMotion.matches || benefitCircle.classList.contains('animate__animated')) {
     return;
   }
 
-  benefitCircle.classList.add('animate__animated', 'animate__slideOutRight');
+  const animation = mobileLayout.matches ? 'animate__slideOutDown' : 'animate__slideOutRight';
+  benefitCircle.classList.add('animate__animated', animation);
 });
 
 benefitCircle.addEventListener('animationend', (event) => {
@@ -90,16 +92,23 @@ benefitCircle.addEventListener('animationend', (event) => {
     return;
   }
 
-  if (event.animationName === 'slideOutRight') {
-    benefitCircle.classList.remove('animate__slideOutRight');
-    benefitCircle.classList.add('animate__slideInRight');
-  } else if (event.animationName === 'slideInRight') {
-    benefitCircle.classList.remove('animate__animated', 'animate__slideInRight');
+  if (event.animationName === 'slideOutRight' || event.animationName === 'slideOutDown') {
+    const direction = event.animationName === 'slideOutDown' ? 'Down' : 'Right';
+    benefitCircle.classList.remove(`animate__slideOut${direction}`);
+    benefitCircle.classList.add(`animate__slideIn${direction}`);
+  } else if (event.animationName === 'slideInRight' || event.animationName === 'slideInDown') {
+    benefitCircle.classList.remove('animate__animated', 'animate__slideInRight', 'animate__slideInDown');
   }
 });
 
 benefitCircle.addEventListener('animationcancel', () => {
-  benefitCircle.classList.remove('animate__animated', 'animate__slideOutRight', 'animate__slideInRight');
+  benefitCircle.classList.remove(
+    'animate__animated',
+    'animate__slideOutRight',
+    'animate__slideInRight',
+    'animate__slideOutDown',
+    'animate__slideInDown'
+  );
 });
 
 // Swing the second benefit shape when its card is hovered.
