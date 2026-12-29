@@ -159,32 +159,17 @@ button,a,summary {
   background: var(--pale);
 }
 
+/* Responsive hero artwork. */
 .hero__art {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  aspect-ratio: 1;
+  display: block;
   max-width: 440px;
   width: 100%;
   justify-self: end;
 }
 
-.hero__tile--blue {
-  background: var(--blue);
-  border-radius: 100% 0 0 0;
-}
-
-.hero__tile--circle {
-  background: var(--coral);
-  border-radius: 50%;
-}
-
-.hero__tile--triangle {
-  background: linear-gradient(135deg,var(--blue) 50%,transparent 50%);
-}
-
-.hero__tile--light {
-  background: var(--pale);
-  border-radius: 0 0 100% 0;
+.hero__art img {
+  width: 100%;
+  height: auto;
 }
 
 .hero__bottom {
@@ -656,7 +641,7 @@ p {
   .hero__art {
     width: 65%;
     max-width: 240px;
-    justify-self: end;
+    justify-self: center;
   }
 
   .hero__bottom {
