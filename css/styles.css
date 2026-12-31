@@ -206,7 +206,7 @@ p {
   color: var(--blue);
 }
 
-/* Programme overview */
+/* Program overview */
 .overview__grid {
   display: grid;
   grid-template-columns: 1fr 1.2fr;
@@ -304,7 +304,7 @@ p {
   clip-path: polygon(0 0,100% 0,0 100%);
 }
 
-/* Programme details and fee */
+/* Program details and fee */
 .details {
   background: var(--navy);
   color: white;
@@ -337,12 +337,6 @@ p {
   font-weight: 700;
 }
 
-.details .details__offer {
-  font-size: .85rem;
-  font-weight: 400;
-  margin-top: .7rem;
-}
-
 /* Audience and certificate */
 .audience__grid {
   display: grid;
@@ -357,22 +351,10 @@ p {
   font-size: 1.15rem;
 }
 
-.audience__grid>div:first-child .audience__prerequisite {
-  font-size: 1rem;
-  border-left: 4px solid var(--blue);
-  padding-left: 1rem;
-}
-
 .certificate {
   background: var(--yellow);
   padding: 3rem;
   min-height: 300px;
-}
-
-.certificate__mark {
-  font-size: 4rem;
-  line-height: 1;
-  margin-bottom: 2rem;
 }
 
 .certificate h2 {
@@ -491,18 +473,6 @@ p {
   display: grid;
   grid-template-columns: 1fr 1.2fr;
   gap: 5rem;
-}
-
-.feedback blockquote {
-  margin: 0;
-  border-left: 6px solid var(--yellow);
-  padding-left: 2rem;
-}
-
-.feedback blockquote p {
-  font-size: clamp(1.5rem,2.5vw,2.4rem);
-  line-height: 1.25;
-  letter-spacing: -.03em;
 }
 
 /* FAQ accordion */
@@ -764,4 +734,338 @@ p {
     animation: none!important;
   }
 
+}
+
+/* Workshop photo slider and the Power BI mark from the supplied artwork. */
+.hero__art {
+  max-width: 520px;
+}
+
+.hero-slider__image {
+  position: relative;
+  aspect-ratio: 5 / 4;
+  overflow: hidden;
+  background: var(--blue);
+}
+
+.hero-slider__image > img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.slider__slide[hidden] {
+  display: none;
+}
+
+.powerbi-mark {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  width: 130px;
+  height: 45px;
+  background-image: url('../6-20261231T144153Z-1-001/6-01.png');
+  background-size: 450px auto;
+  background-position: -220px -43px;
+  background-repeat: no-repeat;
+}
+
+.slider-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 1rem;
+}
+
+.slider-count {
+  font-size: .9rem;
+  font-weight: 700;
+}
+
+.slider-controls button {
+  width: 44px;
+  height: 44px;
+  border: 1px solid currentColor;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+.slider-controls button + button {
+  margin-left: .5rem;
+}
+
+.slider-controls button:hover {
+  background: var(--yellow);
+  color: var(--navy);
+}
+
+/* Each learning outcome has its own Font Awesome icon. */
+.outcomes__list li::before {
+  content: none;
+}
+
+.outcomes__list li i {
+  display: block;
+  font-size: 1.5rem;
+  margin-bottom: 1rem;
+}
+
+.details dt i {
+  color: var(--yellow);
+  margin-right: .5rem;
+}
+
+/* Payment choices and payment provider marks. */
+.payment {
+  display: grid;
+  grid-template-columns: .9fr 1.5fr;
+  gap: 3rem;
+  margin-top: 5rem;
+  padding: 2.5rem;
+  background: #18254a;
+}
+
+.payment__eyebrow {
+  color: var(--pale);
+  margin-bottom: .7rem;
+}
+
+.payment h3 {
+  font-size: clamp(1.8rem, 3vw, 2.8rem);
+  margin: 0 0 1.5rem;
+}
+
+.payment h4 {
+  font-size: 1.05rem;
+  margin: 0 0 .7rem;
+}
+
+.payment__cta {
+  display: inline-flex;
+  gap: 1rem;
+  align-items: center;
+  color: var(--yellow);
+  font-weight: 700;
+}
+
+.payment__options {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+}
+
+.payment__options ul {
+  padding-left: 1.2rem;
+  margin-bottom: 0;
+}
+
+.payment__logos {
+  display: flex;
+  gap: .75rem;
+  flex-wrap: wrap;
+}
+
+.payment__logos img {
+  width: 120px;
+  height: 62px;
+  background: white;
+  object-fit: contain;
+}
+
+/* Keep the certificate legible within its existing brand panel. */
+.certificate img {
+  width: 100%;
+  margin-top: 1.5rem;
+}
+
+/* Previous rounds and partner marks. */
+.feedback__heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 2rem;
+  margin-bottom: 3rem;
+}
+
+.feedback__heading h2 {
+  max-width: 13ch;
+}
+
+.feedback__heading > p {
+  max-width: 20rem;
+  margin: 0;
+}
+
+.feedback__eyebrow {
+  font-weight: 700;
+  margin-bottom: 1rem;
+}
+
+.rounds-slider {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.rounds-slider figure {
+  margin: 0;
+  background: var(--navy);
+  color: white;
+}
+
+.rounds-slider figure img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.rounds-slider figcaption {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 1.25rem;
+  font-weight: 700;
+}
+
+.rounds-slider figcaption span {
+  font-weight: 400;
+}
+
+.partners {
+  margin-top: 4rem;
+}
+
+.partners h3 {
+  margin-bottom: 1.5rem;
+}
+
+.partners__grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+}
+
+.partners__grid > div {
+  text-align: center;
+}
+
+.partner-logo {
+  height: 92px;
+  margin-bottom: .75rem;
+  background-color: var(--navy);
+  background-repeat: no-repeat;
+  background-size: 440px auto;
+  background-position: -218px -43px;
+}
+
+.partner-logo--allianz {
+  background-image: url('../6-20261231T144153Z-1-001/6-02.png');
+}
+
+.partner-logo--beyti {
+  background-image: url('../6-20261231T144153Z-1-001/6-03.png');
+}
+
+.partner-logo--global {
+  background-image: url('../6-20261231T144153Z-1-001/6-04.png');
+}
+
+.partner-logo--redcon {
+  background-image: url('../6-20261231T144153Z-1-001/6-05.png');
+}
+
+@media (max-width: 800px) {
+  .hero__art {
+    max-width: 100%;
+  }
+
+  .payment {
+    grid-template-columns: 1fr;
+  }
+
+  .partners__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .hero__art {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .payment {
+    padding: 1.5rem;
+    gap: 2rem;
+  }
+
+  .payment__options {
+    grid-template-columns: 1fr;
+  }
+
+  .feedback__heading {
+    align-items: start;
+    flex-direction: column;
+  }
+
+  .rounds-slider figcaption {
+    flex-direction: column;
+    gap: .15rem;
+  }
+}
+
+/* Crop only each supplied partner mark, keeping the original artwork intact. */
+.partner-logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-image: none;
+}
+
+.partner-logo::before {
+  content: '';
+  display: block;
+  width: 160px;
+  height: 34px;
+  background-size: 440px auto;
+  background-position: -195px -43px;
+  background-repeat: no-repeat;
+}
+
+.partner-logo--allianz::before {
+  background-image: url('../6-20261231T144153Z-1-001/6-02.png');
+}
+
+.partner-logo--beyti::before {
+  background-image: url('../6-20261231T144153Z-1-001/6-03.png');
+}
+
+.partner-logo--global::before {
+  background-image: url('../6-20261231T144153Z-1-001/6-04.png');
+}
+
+.partner-logo--redcon::before {
+  background-image: url('../6-20261231T144153Z-1-001/6-05.png');
+}
+
+.partner-logo--beyti::before {
+  height: 46px;
+  background-position: -210px -40px;
+}
+
+/* Isolate the light partner marks from the dark source artwork. */
+.partner-logo::before {
+  background-color: transparent;
+  filter: grayscale(1) contrast(6) brightness(1.7);
+  mix-blend-mode: screen;
+}
+
+/* The Beyti logo is colored, so keep its original colors inside its outline. */
+.partner-logo--beyti::before {
+  width: 75px;
+  height: 50px;
+  background-position: -238px -38px;
+  filter: none;
+  mix-blend-mode: normal;
+  clip-path: polygon(0 35%, 23% 24%, 29% 13%, 38% 3%, 49% 0, 60% 3%, 69% 13%, 75% 24%, 100% 35%, 100% 78%, 90% 88%, 70% 97%, 50% 100%, 30% 97%, 10% 88%, 0 78%);
 }

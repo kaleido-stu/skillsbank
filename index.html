@@ -3,10 +3,12 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Explore the Skills Bank Power BI programme and reserve your seat.">
-    <title>Power BI Programme | Skills Bank</title>
+    <meta name="description" content="Explore the Skills Bank Power BI program and reserve your seat.">
+    <title>Power BI Program | Skills Bank</title>
     <!-- Animation library styles and site styles -->
     <link rel="stylesheet" href="css/animate.css">
+    <link rel="stylesheet" href="css/fontawesome.css">
+    <link rel="stylesheet" href="css/solid.css">
     <link rel="stylesheet" href="css/styles.css">
     <!-- Load WOW before the site's animation setup. -->
     <script src="js/wow.js" defer></script>
@@ -26,40 +28,47 @@
       <section class="hero" id="top">
         <div class="container hero__grid">
           <div class="hero__content">
-            <p class="hero__eyebrow">Skills Bank programme</p>
+            <p class="hero__eyebrow">Skills Bank program</p>
             <h1>Power BI</h1>
             <p class="hero__subtitle">Turn data into insights and build impactful reports.</p>
             <a class="button" href="#registration">Reserve Your Seat <span aria-hidden="true">→</span></a>
           </div>
-          <!-- Animated brand artwork; a still image is used for reduced motion. -->
-          <picture class="hero__art">
-            <source srcset="Stair-Bounce-still.png" media="(prefers-reduced-motion: reduce)">
-            <img src="Stair-Bounce-twice.gif" width="840" height="1180" alt="">
-          </picture>
+          <!-- Workshop photos with a Power BI mark and accessible controls. -->
+          <div class="hero__art hero-slider" data-slider="hero" aria-label="Workshop photos">
+            <div class="hero-slider__image">
+              <img src="photo_2026-10-29_16-42-30.jpg" alt="Participants at a Skills Bank workshop" class="slider__slide is-active">
+              <img src="photo_2026-10-19_15-39-23.jpg" alt="Participants together after a Skills Bank workshop" class="slider__slide" hidden>
+              <div class="powerbi-mark" role="img" aria-label="Power BI"></div>
+            </div>
+            <div class="slider-controls">
+              <span class="slider-count" aria-live="polite">1 / 2</span>
+              <div><button type="button" data-prev aria-label="Previous workshop photo"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i></button><button type="button" data-next aria-label="Next workshop photo"><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button></div>
+            </div>
+          </div>
         </div>
         <div class="container hero__bottom">
-          <span>Face-to-face</span><span>5 Days – 30 Hours</span><span>Maadi, Cairo</span>
+          <span>Face-to-Face Training</span><span>5 Days</span><span>30 Training Hours</span>
         </div>
       </section>
       <!-- Program  overview -->
       <section class="section overview" id="overview">
         <div class="container overview__grid">
-          <h2>Program <br>Overview<span class="heading-dot">.</span></h2><p>This 30-hour face-to-face programme introduces you to Power BI, guiding you through the process of working with data, creating reports, and building interactive dashboards. From preparing and transforming data to using DAX formulas and publishing dashboards, you'll develop the skills to turn data into clear, meaningful insights.</p>
+          <h2>Program <br>Overview<span class="heading-dot">.</span></h2><p>A 30-hour face-to-face program that introduces you to Power BI, guiding you through the process of working with data, creating reports, and building interactive dashboards. From preparing and transforming data to using DAX formulas and publishing dashboards, you'll develop the skills to turn data into clear, meaningful insights.</p>
         </div>
       </section>
       <!-- Learning outcomes -->
       <section class="section outcomes">
         <div class="container">
           <div class="section__heading">
-            <h2>Learning Outcomes<span class="heading-dot">.</span></h2><p>By the end of this programme, you will be able to:</p>
+            <h2>Learning Outcomes<span class="heading-dot">.</span></h2><p>By the end of this program, you will be able to:</p>
           </div>
           <ul class="outcomes__list">
-            <li>Connect to data sources and load, clean, and transform data.</li>
-            <li>Create reports using tables, filters, and slicers.</li>
-            <li>Build clear visualizations and interactive dashboards.</li>
-            <li>Use DAX formulas and measures to calculate KPIs and key metrics.</li>
-            <li>Publish and share Power BI dashboards.</li>
-            <li>Work with Power BI alongside Excel to analyze data.</li>
+            <li><i class="fa-solid fa-database" aria-hidden="true"></i><span>Connect to data sources and load, clean, and transform data.</span></li>
+            <li><i class="fa-solid fa-table-list" aria-hidden="true"></i><span>Create reports using tables, filters, and slicers.</span></li>
+            <li><i class="fa-solid fa-chart-column" aria-hidden="true"></i><span>Build clear visualizations and interactive dashboards.</span></li>
+            <li><i class="fa-solid fa-calculator" aria-hidden="true"></i><span>Use DAX formulas and measures to calculate KPIs and key metrics.</span></li>
+            <li><i class="fa-solid fa-share-nodes" aria-hidden="true"></i><span>Publish and share Power BI dashboards.</span></li>
+            <li><i class="fa-solid fa-file-excel" aria-hidden="true"></i><span>Work with Power BI alongside Excel to analyze data.</span></li>
           </ul>
         </div>
       </section>
@@ -92,29 +101,38 @@
           <h2>Program  Details<span class="heading-dot">.</span></h2>
           <dl class="details__grid">
             <div>
-              <dt>Duration</dt><dd>5 Days – 30 Hours</dd>
+              <dt><i class="fa-solid fa-calendar-days" aria-hidden="true"></i> Duration</dt><dd>5 Days – 30 Hours</dd>
             </div>
             <div>
-              <dt>Format</dt><dd>Face-to-face</dd>
+              <dt><i class="fa-solid fa-users" aria-hidden="true"></i> Format</dt><dd>Face-to-face</dd>
             </div>
             <div>
-              <dt>Location</dt><dd>Skills Bank, Maadi, Cairo</dd>
+              <dt><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Location</dt><dd>Skills Bank, Maadi, Cairo</dd>
             </div>
             <div>
-              <dt>Fee</dt><dd><span id="fee">EGP 12,000 (VAT Included)</span></dd><dd class="details__offer" id="offer" hidden>Year-end offer valid until December 31, 2026.</dd>
+              <dt><i class="fa-solid fa-tag" aria-hidden="true"></i> Fee</dt><dd><span id="fee">EGP 12,000 (VAT Included)</span></dd>
             </div>
           </dl>
+          <!-- Payment information and the supplied provider logos. -->
+          <div class="payment" id="payment-options">
+            <div class="payment__intro"><p class="payment__eyebrow">More ways to invest in your skills</p><h3>Flexible Payment Options</h3><a href="#registration" class="payment__cta">Flexible Payment Options Available <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></div>
+            <div class="payment__options">
+              <div><h4>1. Cash Payment ? Two Installments</h4><p>You can pay in two installments with no interest:</p><ul><li>First payment before the session.</li><li>Second payment after the session starts.</li></ul></div>
+              <div><h4>2. Installment Plans</h4><p>Installment plans are also available through <strong>ValU</strong> and <strong>Easy Kash</strong>.</p><div class="payment__logos"><img src="Valu.jpg" alt="ValU" loading="lazy"><img src="Easy Kach.jpg" alt="Easy Kash" loading="lazy"></div></div>
+            </div>
+          </div>
         </div>
       </section>
-      <!-- Audience, prerequisite, and certificate -->
+      <!-- Audience and certificate -->
       <section class="section audience">
         <div class="container audience__grid">
           <div>
-            <h2>Who Should Attend<span class="heading-dot">?</span></h2><p>Anyone who works with data and wants to unlock its potential – from professionals and analysts to anyone looking to enhance their data skills.</p><p class="audience__prerequisite"><strong>Prerequisite:</strong> Basic Excel knowledge is required.</p>
+            <h2>Who Should Attend<span class="heading-dot">?</span></h2><p>Anyone who works with data and wants to unlock its potential – from professionals and analysts to anyone looking to enhance their data skills.</p>
           </div>
           <div class="certificate">
-            <div class="certificate__mark" aria-hidden="true">✳</div>
-            <h2>Certificate<span class="heading-dot">.</span></h2><p>Certificate of Completion from Skills Bank.</p>
+            <h2>Certificate<span class="heading-dot">.</span></h2>
+            <p>Certificate of Completion from Skills Bank.</p>
+            <img src="0a1ce4af-fd97-42ed-9ad5-c55dfda69dfd.jpeg" alt="Skills Bank Power BI workshop certificate of achievement" loading="lazy">
           </div>
         </div>
       </section>
@@ -149,24 +167,35 @@
           </form>
         </div>
       </section>
-      <!-- Previous participant feedback -->
-      <section class="section feedback">
-        <div class="container feedback__grid">
-          <h2>Previous Participants' Feedback<span class="heading-dot">.</span></h2>
-          <blockquote>
-            <p>“A highly valuable workshop that gave me practical skills I can apply immediately.”</p>
-            <footer>
-              <strong>Sarah Ahmed</strong><br>Data Analyst</footer>
-            </blockquote>
+      <!-- Previous workshop rounds and partner organizations. -->
+      <section class="section feedback" aria-labelledby="feedback-title">
+        <div class="container">
+          <div class="feedback__heading"><div><p class="feedback__eyebrow">Real sessions. Real learning.</p><h2 id="feedback-title">Testimonials &amp; Partners<span class="heading-dot">.</span></h2></div><p>Take a look at previous Power BI workshop rounds with our partners.</p></div>
+          <div class="rounds-slider" data-slider="rounds" aria-label="Previous workshop rounds">
+            <div class="rounds-slider__slides">
+              <figure class="slider__slide is-active"><img src="Post 6 Material -20261231T144108Z-1-001/Allianz.jpeg" alt="Participants from the Allianz workshop" loading="lazy"><figcaption>Allianz <span>Previous workshop round</span></figcaption></figure>
+              <figure class="slider__slide" hidden><img src="Post 6 Material -20261231T144108Z-1-001/Beyti.jpeg" alt="Participants from the Beyti workshop" loading="lazy"><figcaption>Beyti <span>Previous workshop round</span></figcaption></figure>
+              <figure class="slider__slide" hidden><img src="Post 6 Material -20261231T144108Z-1-001/Global Corp.jpeg" alt="Participants from the Global Corp workshop" loading="lazy"><figcaption>Global Corp <span>Previous workshop round</span></figcaption></figure>
+              <figure class="slider__slide" hidden><img src="Post 6 Material -20261231T144108Z-1-001/Redcon Construction.jpeg" alt="Participants from the Redcon Construction workshop" loading="lazy"><figcaption>Redcon Construction <span>Previous workshop round</span></figcaption></figure>
+              <figure class="slider__slide" hidden><img src="Post 6 Material -20261231T144108Z-1-001/la poire.jpeg" alt="Participants from the La Poire workshop" loading="lazy"><figcaption>La Poire <span>Previous workshop round</span></figcaption></figure>
+            </div>
+            <div class="slider-controls"><span class="slider-count" aria-live="polite">1 / 5</span><div><button type="button" data-prev aria-label="Previous workshop round"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i></button><button type="button" data-next aria-label="Next workshop round"><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button></div></div>
           </div>
-        </section>
+          <div class="partners"><h3>Our partners</h3><div class="partners__grid">
+            <div><div class="partner-logo partner-logo--allianz" role="img" aria-label="Allianz logo"></div><strong>Allianz</strong></div>
+            <div><div class="partner-logo partner-logo--beyti" role="img" aria-label="Beyti logo"></div><strong>Beyti</strong></div>
+            <div><div class="partner-logo partner-logo--global" role="img" aria-label="Global Corp logo"></div><strong>Global Corp</strong></div>
+            <div><div class="partner-logo partner-logo--redcon" role="img" aria-label="Redcon logo"></div><strong>Redcon Construction</strong></div>
+          </div></div>
+        </div>
+      </section>
         <!-- Accessible FAQ accordion -->
         <section class="section faq">
           <div class="container faq__grid">
             <h2>Frequently Asked Questions<span class="heading-dot">.</span></h2>
             <div class="faq__list">
               <details>
-                <summary>Can I Join Without Previous Power BI Experience?</summary><p>Yes. No prior Power BI experience is required. However, basic knowledge of Microsoft Excel is recommended.</p>
+                <summary>Can I Join Without Previous Power BI Experience?</summary><p>Yes. No prior Power BI experience is required.</p>
               </details>
               <details>
                 <summary>Will I Receive Trainer Support After the Workshop?</summary><p>Yes. You'll have continued access to your trainer through a dedicated group, with no fixed end date for support.</p>

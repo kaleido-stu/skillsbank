@@ -3,7 +3,6 @@ const REGISTRATION_ENDPOINT = '';
 
 // Show the year-end offer through December 31, 2026, in Cairo time.
 const fee = document.querySelector('#fee');
-const offer = document.querySelector('#offer');
 const cairoDate = new Intl.DateTimeFormat('en-CA', {
   timeZone: 'Africa/Cairo',
   year: 'numeric',
@@ -12,7 +11,6 @@ const cairoDate = new Intl.DateTimeFormat('en-CA', {
 }).format(new Date());
 if (cairoDate <= '2026-12-31') {
   fee.textContent = 'EGP 10,000 instead of EGP 12,000 (VAT Included)';
-  offer.hidden = false;
 }
 
 // Locate the form and its fields for validation and submission.
@@ -148,3 +146,22 @@ function resetTriangleAnimation(event) {
 
 benefitTriangle.addEventListener('animationend', resetTriangleAnimation);
 benefitTriangle.addEventListener('animationcancel', resetTriangleAnimation);
+
+// Provide independent controls for the workshop photo and previous-round sliders.
+document.querySelectorAll('[data-slider]').forEach((slider) => {
+  const slides = Array.from(slider.querySelectorAll('.slider__slide'));
+  const count = slider.querySelector('.slider-count');
+  let current = 0;
+
+  function showSlide(index) {
+    current = (index + slides.length) % slides.length;
+    slides.forEach((slide, slideIndex) => {
+      slide.hidden = slideIndex !== current;
+      slide.classList.toggle('is-active', slideIndex === current);
+    });
+    count.textContent = `${current + 1} / ${slides.length}`;
+  }
+
+  slider.querySelector('[data-prev]').addEventListener('click', () => showSlide(current - 1));
+  slider.querySelector('[data-next]').addEventListener('click', () => showSlide(current + 1));
+});
